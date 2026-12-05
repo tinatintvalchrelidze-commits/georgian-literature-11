@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ქართული ლიტერატურა — XI კლასი | სასწავლო პორტალი</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif Georgian & Noto Sans Georgian -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Noto+Serif+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Georgian"', 'sans-serif'],
+                        serif: ['"Noto Serif Georgian"', 'serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            800: '#292524',
+                            900: '#1c1917',
+                        },
+                        brand: {
+                            DEFAULT: '#1e293b',
+                            accent: '#991b1b',
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* მკაფიო და გლუვი გადასვლები სექციებს შორის */
+        .tab-content {
+            display: none;
+            animation: fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* კასტომ სქროლბარი */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f5f4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .poem-text {
+            white-space: pre-line;
+            line-height: 1.9;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-slate-800 selection:text-white flex flex-col min-h-screen">
+
+    <!-- ზედა ნავიგაცია (Header) -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
+                <!-- ლოგო / სათაური -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('movements')">
+                        <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm">
+                            XI
+                        </div>
+                        <div>
+                            <h1 class="font-serif font-bold text-lg sm:text-xl text-slate-900 tracking-tight">ქართული ლიტერატურა</h1>
+                            <p class="text-xs text-stone-500">XIX საუკუნე • <button onclick="event.stopPropagation(); openTeacherModal()" class="underline decoration-dotted hover:text-slate-900 font-medium transition-colors">თინათინ თვალჭრელიძე</button></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- მთავარი მენიუ (Tabs) -->
+                <nav class="flex flex-wrap gap-1.5 sm:gap-2 bg-stone-100 p-1.5 rounded-xl border border-stone-200/80" aria-label="მთავარი ნავიგაცია">
+                    <button onclick="switchTab('movements')" id="nav-movements" class="nav-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-2 bg-slate-900 text-white shadow-sm">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>მიმდინარეობები</span>
+                    </button>
+                    <button onclick="switchTab('authors')" id="nav-authors" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-slate-900 hover:bg-white transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                        <span>ავტორები</span>
+                    </button>
+                    <button onclick="switchTab('museums')" id="nav-museums" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-slate-900 hover:bg-white transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-landmark"></i>
+                        <span>სახლ-მუზეუმები</span>
+                    </button>
+                    <button onclick="switchTab('poems')" id="nav-poems" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-slate-900 hover:bg-white transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>ლექსების კატალოგი</span>
+                    </button>
+                    <button onclick="switchTab('quizzes')" id="nav-quizzes" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-slate-900 hover:bg-white transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>ქვიზები</span>
+                    </button>
+                    <button onclick="switchTab('worksheets')" id="nav-worksheets" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-stone-600 hover:text-slate-900 hover:bg-white transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-file-pen"></i>
+                        <span>ტესტები</span>
+                    </button>
+                    <button onclick="openTeacherModal()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-red-900 bg-red-50/80 hover:bg-red-100/80 border border-red-200/70 transition-all duration-200 flex items-center gap-2">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span>მასწავლებელი</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- მთავარი კონტენტი -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ========================================================= -->
+        <!-- სექცია 1: ლიტერატურული მიმდინარეობები                       -->
+        <!-- ========================================================= -->
+        <section id="tab-movements" class="tab-content active space-y-6">
+            <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 pb-6">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-red-800 bg-red-50 px-2.5 py-1 rounded-md">ეპოქალური მიმოხილვა</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-2">XIX საუკუნის ლიტერატურული მიმდინარეობები</h2>
+                        <p class="text-stone-600 text-sm mt-1">რომანტიზმიდან კრიტიკულ რეალიზმამდე — ესთეტიკა, იდეალები და მხატვრული მეთოდები</p>
+                    </div>
+                    <!-- გადამრთველი ღილაკები -->
+                    <div class="flex bg-stone-100 p-1 rounded-xl border border-stone-200 self-start">
+                        <button onclick="selectMovement('romanticism')" id="btn-romanticism" class="mov-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-xs transition-all">რომანტიზმი</button>
+                        <button onclick="selectMovement('realism')" id="btn-realism" class="mov-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-slate-900 transition-all">რეალიზმი</button>
+                        <button onclick="selectMovement('comparison')" id="btn-comparison" class="mov-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-slate-900 transition-all">შედარება</button>
+                    </div>
+                </div>
+
+                <!-- მიმდინარეობის დეტალური კონტენტი -->
+                <div id="movement-display" class="mt-6">
+                    <!-- ივსება JS-ით -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- სექცია 2: ავტორები                                         -->
+        <!-- ========================================================= -->
+        <section id="tab-authors" class="tab-content space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">საპროგრამო ავტორები</h2>
+                    <p class="text-stone-600 text-sm mt-1">აირჩიეთ მწერალი ბიოგრაფიის, შემოქმედებითი კრედოსა და საპროგრამო ტექსტების სანახავად</p>
+                </div>
+            </div>
+
+            <!-- ავტორების ბარათები -->
+            <div id="authors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- ივსება JS-ით -->
+            </div>
+
+            <!-- ავტორის დეტალური პანელი -->
+            <div id="author-detail-panel" class="hidden bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+                <!-- ივსება JS-ით -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- სექცია 3: სახლ-მუზეუმები                                  -->
+        <!-- ========================================================= -->
+        <section id="tab-museums" class="tab-content space-y-6">
+            <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+                <div class="border-b border-stone-100 pb-5 mb-6">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md">კულტურული მემკვიდრეობა</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-2">მწერალთა სახლ-მუზეუმები</h2>
+                    <p class="text-stone-600 text-sm mt-1">მემორიალური სივრცეები, სადაც იქმნებოდა XIX საუკუნის ქართული კლასიკა</p>
+                </div>
+
+                <div id="museums-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- ივსება JS-ით -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- სექცია 4: ლექსების კატალოგი                                -->
+        <!-- ========================================================= -->
+        <section id="tab-poems" class="tab-content space-y-6">
+            <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-100 pb-6">
+                    <div>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">საპროგრამო ლექსების კატალოგი</h2>
+                        <p class="text-stone-600 text-sm mt-1">სრული პოეტური ტექსტები და მხატვრულ-იდეური ანალიზი</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <select id="poem-author-filter" onchange="renderPoemsCatalog()" class="bg-stone-50 border border-stone-300 text-slate-800 text-sm rounded-xl px-3.5 py-2 focus:outline-hidden focus:border-slate-900">
+                            <option value="all">ყველა ავტორი</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+                    <!-- ლექსების სია -->
+                    <div id="poems-list" class="lg:col-span-5 space-y-2.5 max-h-[550px] overflow-y-auto pr-1">
+                        <!-- ივსება JS-ით -->
+                    </div>
+                    <!-- არჩეული ლექსის წასაკითხი სივრცე -->
+                    <div id="poem-reader" class="lg:col-span-7 bg-stone-50 rounded-2xl border border-stone-200/80 p-6 sm:p-8">
+                        <!-- ივსება JS-ით -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- სექცია 5: ინტერაქტიული ქვიზები                            -->
+        <!-- ========================================================= -->
+        <section id="tab-quizzes" class="tab-content space-y-6">
+            <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+                <div class="border-b border-stone-100 pb-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-red-800 bg-red-50 px-2.5 py-1 rounded-md">ცოდნის შემოწმება</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-2">ინტერაქტიული ქვიზები</h2>
+                        <p class="text-stone-600 text-sm mt-1">აირჩიეთ თემატური ბლოკი და შეამოწმეთ ცოდნა მყისიერი უკუკავშირით</p>
+                    </div>
+                    <div id="quiz-selector" class="flex flex-wrap gap-2">
+                        <!-- ივსება JS-ით -->
+                    </div>
+                </div>
+
+                <div id="quiz-container" class="max-w-3xl mx-auto">
+                    <!-- ივსება JS-ით -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- სექცია 6: თვითშემოწმების ტესტები (Worksheets)             -->
+        <!-- ========================================================= -->
+        <section id="tab-worksheets" class="tab-content space-y-6">
+            <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs">
+                <div class="border-b border-stone-100 pb-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md">სამუშაო ფურცლები</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-2">ანალიტიკური სავარჯიშოები და ტესტები</h2>
+                        <p class="text-stone-600 text-sm mt-1">ციტატების ამოცნობა, მხატვრული ხერხები და ტექსტის გააზრება</p>
+                    </div>
+                    <div id="worksheet-selector" class="flex flex-wrap gap-2">
+                        <!-- ივსება JS-ით -->
+                    </div>
+                </div>
+
+                <div id="worksheet-container" class="space-y-6">
+                    <!-- ივსება JS-ით -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- მოდალური ფანჯარა: მასწავლებლის შესახებ                      -->
+    <!-- ========================================================= -->
+    <div id="teacher-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl border border-stone-200 shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative animate-[fadeSlideIn_0.25s_ease-out]">
+            <button onclick="closeTeacherModal()" class="absolute top-5 right-5 z-10 w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 flex items-center justify-center transition-colors" aria-label="დახურვა">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="mb-6 border-b border-stone-200 pb-5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-red-800 bg-red-50 px-2.5 py-1 rounded-md border border-red-100">პორტალის ავტორი და მასწავლებელი</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-2">თინათინ თვალჭრელიძე</h3>
+                <p class="text-xs sm:text-sm text-stone-600 mt-1">ვლადიმირ კომაროვის თბილისის ფიზიკა-მათემატიკის №199 საჯარო სკოლის ქართული ენისა და ლიტერატურის მასწავლებელი</p>
+            </div>
+
+            <div class="space-y-5">
+                <!-- მისალმება -->
+                <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-stone-200 mt-0.5">
+                            <i class="fa-solid fa-quote-left"></i>
+                        </div>
+                        <div>
+                            <p class="font-serif text-sm sm:text-base leading-relaxed text-stone-100 italic">
+                                „მოგესალმებით! კეთილი იყოს თქვენი მობრძანება ჩემს ციფრულ სასწავლო სივრცეში. იმედი მაქვს, რომ აქ თავმოყრილი მასალები დაგეხმარებათ XIX საუკუნის ქართული ლიტერატურის სიღრმისეულ გააზრებასა და წარმატების მიღწევაში.“
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- მასწავლებლის ბიოგრაფიული აღწერა -->
+                <div class="bg-stone-50 rounded-2xl p-5 sm:p-6 border border-stone-200/80 space-y-4">
+                    <div>
+                        <h4 class="font-serif font-bold text-base text-slate-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-book-open-reader text-red-800"></i>
+                            <span>პორტალის მიზანი</span>
+                        </h4>
+                        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                            ამ სასწავლო პორტალის მიზანია, XI კლასის მოსწავლეებს გაუადვილოს XIX საუკუნის ქართული კლასიკური ლიტერატურის (რომანტიზმისა და რეალიზმის ეპოქების) სისტემური შესწავლა, კრიტიკული აზროვნების განვითარება და საპროგრამო ტექსტების ანალიზი.
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-stone-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-stone-600">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-school text-slate-800 w-4"></i>
+                            <span>კომაროვის №199 საჯარო სკოლა</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap text-slate-800 w-4"></i>
+                            <span>ქართული ენა და ლიტერატურა (XI კლასი)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ქვედა კოლონტიტული (Footer) -->
+    <footer class="bg-white border-t border-stone-200 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-stone-600">
+            <div class="text-center md:text-left">
+                <p class="font-semibold text-slate-900 text-sm">
+                    ავტორი: <button onclick="openTeacherModal()" class="underline decoration-stone-300 hover:decoration-slate-900 transition-colors">თინათინ თვალჭრელიძე</button>
+                </p>
+                <p class="text-stone-500 mt-0.5">ვლადიმირ კომაროვის თბილისის ფიზიკა-მათემატიკის №199 საჯარო სკოლის ქართული ენისა და ლიტერატურის მასწავლებელი</p>
+            </div>
+            <button onclick="openTeacherModal()" class="px-4 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-slate-800 font-medium transition-colors">
+                <i class="fa-solid fa-chalkboard-user mr-1.5 text-red-800"></i>მასწავლებლის შესახებ
+            </button>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT მონაცემები და ლოგიკა                           -->
+    <!-- ========================================================= -->
+    <script>
+        // -------------------------------------------------------------
+        // 1. მონაცემთა ბაზა: ლიტერატურული მიმდინარეობები
+        // -------------------------------------------------------------
+        const MOVEMENTS_DATA = {
+            romanticism: {
+                title: "ქართული რომანტიზმი (XIX საუკუნის 30-40-იანი წლები)",
+                subtitle: "ეროვნული სევდა, ინდივიდუალიზმი და იდეალის ძიება",
+                summary: "ქართული რომანტიზმი ჩამოყალიბდა საქართველოს მიერ სახელმწიფოებრივი დამოუკიდებლობის დაკარგვისა (1801 წ.) და 1832 წლის შეთქმულების მარცხის ფონზე. ევროპული რომანტიზმისგან განსხვავებით, ქართულ რომანტიზმში მთავარი ადგილი სოციალურ-პატრიოტულმა ტკივილმა და დაკარგული დიდების ნოსტალგიამ დაიკავა.",
+                features: [
+                    { title: "ორსამყაროიანობა", desc: "დაპირისპირება რეალურ, მკაცრ სინამდვილესა („წუთისოფელი“) და სასურველ, იდეალურ სამყაროს შორის." },
+                    { title: "ისტორიზმი და პატრიოტიზმი", desc: "წარსულის გმირული ეპოქის გაიდეალება (თამარის ეპოქა) და სამშობლოს ბედზე წუხილი." },
+                    { title: "მარტოსული გმირი", desc: "საზოგადოებისგან გაუცხოებული, ძლიერი ვნებებისა და ტრაგიკული განცდების მქონე ლირიკული გმირი." },
+                    { title: "ბუნების გაპიროვნება", desc: "ბუნება გვევლინება პოეტის მესაიდუმლედ, მისი სულიერი მდგომარეობის ანარეკლად (მაგ. „მერანი“, „შემოღამება მთაწმინდაზედ“)." }
+                ],
+                representatives: ["ალექსანდრე ჭავჭავაძე", "გრიგოლ ორბელიანი", "ნიკოლოზ ბარათაშვილი", "ვახტანგ ორბელიანი"]
+            },
+            realism: {
+                title: "ქართული კრიტიკული რეალიზმი (XIX საუკუნის II ნახევარი)",
+                subtitle: "„თერგდალეულთა“ ეპოქა, სიმართლის თქმა და ეროვნული გამოღვიძება",
+                summary: "XIX საუკუნის 60-იანი წლებიდან ასპარეზზე გამოდის ახალი თაობა — „თერგდალეულები“ ილია ჭავჭავაძის მეთაურობით. რომანტიკული ოცნებების ნაცვლად, ლიტერატურის მთავარ მიზნად იქცა სინამდვილის შეულამაზებელი ასახვა, ბატონყმობის კრიტიკა, ეროვნული თვითშეგნების ამაღლება და მოქმედებისკენ მოწოდება.",
+                features: [
+                    { title: "სინამდვილის ობიექტური ასახვა", desc: "ცხოვრების ჩრდილოვანი მხარეების მხილება — „მოყვარეს პირში უძრახე“ (ილია ჭავჭავაძე)." },
+                    { title: "ტიპური ხასიათები ტიპურ გარემოში", desc: "პერსონაჟების ფსიქოლოგიისა და ქცევის ახსნა სოციალური და ისტორიული პირობებით (ლუარსაბ თათქარიძე, ოთარაანთ ქვრივი)." },
+                    { title: "ენის დემოკრატიზაცია", desc: "ხელოვნური, მაღალფარდოვანი სტილის უარყოფა და ცოცხალი, ხალხური სასაუბრო ენის დამკვიდრება." },
+                    { title: "სამოქალაქო პასუხისმგებლობა", desc: "მწერალი გვევლინება ერის სულიერ წინამძღოლად და საზოგადოებრივ მოღვაწედ." }
+                ],
+                representatives: ["ილია ჭავჭავაძე", "აკაკი წერეთელი", "ვაჟა-ფშაველა", "ალექსანდრე ყაზბეგი", "დავით კლდიაშვილი"]
+            }
+        };
+
+        // -------------------------------------------------------------
+        // 2. მონაცემთა ბაზა: ავტორები
+        // -------------------------------------------------------------
+        const AUTHORS_DATA = [
+            {
+                id: "chavchavadze_a",
+                name: "ალექსანდრე ჭავჭავაძე",
+                years: "1786 — 1846",
+                era: "რომანტიზმი",
+                badgeColor: "bg-amber-50 text-amber-900 border-amber-200",
+                shortDesc: "ქართული რომანტიზმის მამამთავარი, მთარგმნელი და საზოგადო მოღვაწე.",
+                bio: "დაიბადა პეტერბურგში, ერეკლე II-ის სრულუფლებიანი ელჩის, გარსევან ჭავჭავაძის ოჯახში. მიიღო ბრწყინვალე ევროპული განათლება. მისი წინანდლის სასახლე XIX საუკუნის პირველი ნახევრის ქართული ინტელექტუალური და ლიტერატურული ცხოვრების ცენტრი იყო.",
+                credo: "მის შემოქმედებაში ორგანულად შეერწყა აღმოსავლური პოეზიის მუსიკალურობა და ევროპული რომანტიზმის ფილოსოფიური სევდა.",
+                works: ["„გოგჩა“", "„ვაჰ, დრონი, დრონი“", "„სიყვარულო, ძალსა შენსა“", "„მუხამბაზი ლათაიური“"]
+            },
+            {
+                id: "orbeliani_g",
+                name: "გრიგოლ ორბელიანი",
+                years: "1804 — 1883",
+                era: "რომანტიზმი",
+                badgeColor: "bg-amber-50 text-amber-900 border-amber-200",
+                shortDesc: "პატრიოტული ლირიკის ოსტატი, 1832 წლის შეთქმულების მონაწილე.",
+                bio: "მონაწილეობდა 1832 წლის შეთქმულებაში, რის გამოც დააპატიმრეს და გადაასახლეს. მოგვიანებით რუსეთის არმიაში მაღალ სამხედრო ჩინს მიაღწია, თუმცა პოეზიაში ბოლომდე დარჩა საქართველოს წარსული დიდების მეხოტბედ.",
+                credo: "ეროვნული თვითმყოფადობის, მშობლიური ენისა და წინაპართა გმირობის უკვდავყოფა.",
+                works: ["„სადღეგრძელო“", "„თამარ მეფის სახე ბეთანიის ეკლესიაში“", "„საღამო გამოსალმებისა“", "„მუხამბაზი“"]
+            },
+            {
+                id: "baratashvili_n",
+                name: "ნიკოლოზ ბარათაშვილი",
+                years: "1817 — 1845",
+                era: "რომანტიზმი",
+                badgeColor: "bg-amber-50 text-amber-900 border-amber-200",
+                shortDesc: "ქართული რომანტიზმის მწვერვალი, ფილოსოფიური ლირიკის გენია.",
+                bio: "სწავლობდა თბილისის კეთილშობილთა სასწავლებელში, სადაც მისი მასწავლებელი სოლომონ დოდაშვილი იყო. სიღარიბისა და ტრავმის გამო ვერ შეძლო უნივერსიტეტში სწავლა და კანცელარიის მოხელედ მუშაობდა. გარდაიცვალა ახალგაზრდა, 27 წლის ასაკში, განჯაში.",
+                credo: "ბედისწერასთან შეურიგებელი ბრძოლა, თავისუფალი ადამიანის სულის უძლეველობა და სამყაროს ჰარმონიის ძიება.",
+                works: ["„მერანი“", "„შემოღამება მთაწმინდაზედ“", "„ფიქრნი მტკვრის პირას“", "„ხმა იდუმალი“", "„ბედი ქართლისა“"]
+            },
+            {
+                id: "chavchavadze_i",
+                name: "ილია ჭავჭავაძე",
+                years: "1837 — 1907",
+                era: "რეალიზმი",
+                badgeColor: "bg-slate-100 text-slate-900 border-slate-300",
+                shortDesc: "„ერის მამა“, თერგდალეულთა წინამძღოლი, კრიტიკული რეალიზმის ფუძემდებელი.",
+                bio: "დაიბადა ყვარელში. სწავლობდა პეტერბურგის უნივერსიტეტში. დააარსა ჟურნალი „საქართველოს მოამბე“ და გაზეთი „ივერია“. სათავეში ედგა ქართველთა შორის წერა-კითხვის გამავრცელებელ საზოგადოებას.",
+                credo: "„მოძრაობა და მარტო მოძრაობა არის, ჩემო თერგო, ქვეყნის ღონისა და სიცოცხლის მიმცემი!“",
+                works: ["„კაცია-ადამიანი?!“", "„ოთარაანთ ქვრივი“", "„მგზავრის წერილები“", "„განდეგილი“", "„ბედნიერი ერი“"]
+            },
+            {
+                id: "tsereteli_a",
+                name: "აკაკი წერეთელი",
+                years: "1840 — 1915",
+                era: "რეალიზმი",
+                badgeColor: "bg-slate-100 text-slate-900 border-slate-300",
+                shortDesc: "ეროვნულ-განმათავისუფლებელი მოძრაობის მედროშე, ლირიკოსი და პროზაიკოსი.",
+                bio: "დაიბადა სხვიტორში, აღიზარდა სოფელ სავანეში ძიძასთან, რამაც ხალხურ სიტყვიერებასთან დააახლოვა. პეტერბურგის უნივერსიტეტის დასრულების შემდეგ მთელი სიცოცხლე ქართულ მწერლობასა და თეატრს მიუძღვნა.",
+                credo: "„ხან უფსკრულს დავტრიალებ, ხან ცას ვეხები, მაგრამ ყოველთვის ჩემი ხალხის ჭირ-ვარამს ვმღერი.“",
+                works: ["„გამზრდელი“", "„ბაში-აჩუკი“", "„თორნიკე ერისთავი“", "„სულიკო“", "„განთიადი“"]
+            },
+            {
+                id: "vazha",
+                name: "ვაჟა-ფშაველა (ლუკა რაზიკაშვილი)",
+                years: "1861 — 1915",
+                era: "რეალიზმი / მითოპოეტიკა",
+                badgeColor: "bg-red-50 text-red-900 border-red-200",
+                shortDesc: "მთის პოეზიის გენია, ბუნებისა და ადამიანის სულიერი ერთობის მომღერალი.",
+                bio: "დაიბადა ჩარგალში. სწავლობდა გორის საოსტატო სემინარიაში და პეტერბურგის უნივერსიტეტში. ცხოვრობდა მშობლიურ ჩარგალში, ეწეოდა გლეხურ შრომას და ქმნიდა მსოფლიო მნიშვნელობის პოემებს.",
+                credo: "ინდივიდის თავისუფალი ნებისა და თემის ადათ-წესების დაპირისპირება; ბუნების ყოველი ქმნილების გასულიერება.",
+                works: ["„ალუდა ქეთელაური“", "„სტუმარ-მასპინძელი“", "„გველის-მჭამელი“", "„ბახტრიონი“", "„შვლის ნუკრის ნაამბობი“"]
+            }
+        ];
+
+        // -------------------------------------------------------------
+        // 3. მონაცემთა ბაზა: სახლ-მუზეუმები
+        // -------------------------------------------------------------
+        const MUSEUMS_DATA = [
+            {
+                name: "ალექსანდრე ჭავჭავაძის სახლ-მუზეუმი",
+                location: "წინანდალი, თელავის მუნიციპალიტეტი",
+                founded: "1946 წელი",
+                description: "XIX საუკუნის ქართული კულტურის უმნიშვნელოვანესი კერა. მოიცავს მემორიალურ სასახლეს, უნიკალურ დეკორატიულ ბაღსა და ისტორიულ მარანს, სადაც ქართული ღვინო პირველად ჩამოისხა ბოთლში.",
+                highlights: ["XIX საუკუნის ავთენტური ინტერიერი", "იშვიათი ხელნაწერები და პირადი ნივთები", "უნიკალური ბოტანიკური პარკი"]
+            },
+            {
+                name: "ილია ჭავჭავაძის სახლ-მუზეუმი (საგურამო)",
+                location: "საგურამო, მცხეთის მუნიციპალიტეტი",
+                founded: "1951 წელი",
+                description: "მამული, სადაც ილია ჭავჭავაძე და ოლღა გურამიშვილი ზაფხულობით ცხოვრობდნენ. სწორედ აქ იკრიბებოდნენ „თერგდალეულები“ და იგეგმებოდა ეროვნული მნიშვნელობის საქმეები.",
+                highlights: ["ილიას სამუშაო კაბინეტი", "მემორიალური ბიბლიოთეკა", "პირადი ნივთები და ფოტოარქივი"]
+            },
+            {
+                name: "აკაკი წერეთლის სახელმწიფო მუზეუმი",
+                location: "სხვიტორი, საჩხერის მუნიციპალიტეტი",
+                founded: "1939 წელი",
+                description: "განთავსებულია წერეთლების საგვარეულო სასახლეში, სადაც პოეტი დაიბადა და სიცოცხლის მნიშვნელოვანი წლები გაატარა.",
+                highlights: ["პოეტის საძინებელი და სამუშაო ოთახი", "XIX საუკუნის ფრანგული და ქართული ავეჯი", "საგვარეულო რელიკვიები"]
+            },
+            {
+                name: "ვაჟა-ფშაველას სახლ-მუზეუმი",
+                location: "ჩარგალი, დუშეთის მუნიციპალიტეტი",
+                founded: "1961 წელი",
+                description: "სადა, ფშაური ტრადიციული ქვითკირის სახლი, სადაც ვაჟა-ფშაველამ შექმნა თავისი გენიალური პოემები და მოთხრობები.",
+                highlights: ["მწერლის მემორიალური ოთახი და საწერი მაგიდა", "ეთნოგრაფიული ნივთები", "პოეტის პირადი იარაღი და ჩოხა"]
+            }
+        ];
+
+        // -------------------------------------------------------------
+        // 4. მონაცემთა ბაზა: ლექსების კატალოგი
+        // -------------------------------------------------------------
+        const POEMS_DATA = [
+            {
+                id: "merani",
+                title: "მერანი",
+                author: "ნიკოლოზ ბარათაშვილი",
+                year: "1842",
+                text: `მირბის, მიმაფრენს უგზო-უკვლოდ ჩემი მერანი,
+უკან მომჩხავის თვალბედითი შავი ყორანი!
+გასწი, მერანო, შენს ჭენებას არ აქვს სამძღვარი,
+და ნიავს მიეც ფიქრი ჩემი, შავად მღელვარი!
+
+გაკვეთე ქარი, გააპე წყალი, გარდაიარე კლდენი და ღრენი,
+გასწი, გაკურცხლე და შემიმოკლე მოუთმენელსა სავალნი დღენი!
+ნუ შეუშინდები, ჩემო მფრინავო, ნურც მეხსა, ნურცა ელვასა ცისას,
+ნურც უფსკრულსა და ნურც კლდესა სალსა, ნურც წყალსა ღრმასა, ნურც ველსა მწირსას!
+
+ცუდად ხომ მაინც არ ჩაივლის ეს განწირულის სულის კვეთება,
+და გზა უვალი, შენგან თელილი, მერანო ჩემო, მაინც დარჩება;
+და ჩემს შემდგომად მოძმესა ჩემსა სიძნელე გზისა გაუადვილდეს,
+და შეუპოვრად მას ჰუნე თვისი შავის ბედის წინ გამოუქროლდეს!`,
+                analysis: "„მერანი“ ქართული რომანტიზმის მანიფესტია. ლირიკული გმირი ამხედრებულია თავისუფალი ნებისა და შემოქმედებითი აღმაფრენის სიმბოლოზე — მერანზე. მიუხედავად იმისა, რომ წინ უცნობი სივრცე და შესაძლო დაღუპვა ელის, მისი მსხვერპლი უაზრო არ არის: „გზა უვალი, შენგან თელილი... მაინც დარჩება“, რათა მომავალ თაობებს („მოძმესა ჩემსა“) გაუადვილდეს ბედისწერის საზღვრების გარღვევა."
+            },
+            {
+                id: "mtatsminda",
+                title: "შემოღამება მთაწმინდაზედ",
+                author: "ნიკოლოზ ბარათაშვილი",
+                year: "1836",
+                text: `ჰოი, მთაწმინდავ, მთაო წმინდავ, ადგილნი შენნი
+დამაფიქრველნი, ვერანანი და უდაბურნი,
+ვითარ შვენიან, როს მონამენ ცვარნი ციურნი,
+ოდეს საღამოს დაშთენ ამოს ციაგნი დღენი!
+
+ჰოი, საღამოვ, მყუდროვ, საამოვ, შენდა მომართავს
+სევდიანს გულსა, ვითა ნუგეშს, ობოლი სული;
+შენსა მშვენებას, ვითარც სიზმარს, შეჰყურებს თვალი,
+და დავიწყებას მიეცემა მწუხარე ალი!`,
+                analysis: "ლექსში ბუნება გვევლინება ადამიანის სულიერი მესაიდუმლის როლში. საღამოს მთაწმინდის მყუდროება პოეტის მშფოთვარე სულს სიმშვიდეს ჰგვრის, ხოლო ბინდის გადასვლა ცისკრის ნათელში — იმედისა და სულიერი განახლების სიმბოლოა."
+            },
+            {
+                id: "gantiadi",
+                title: "განთიადი",
+                author: "აკაკი წერეთელი",
+                year: "1892",
+                text: `მთაწმინდა ჩაფიქრებულა,
+შეჰყურებს ცისკრის ვარსკვლავსა;
+მნათობი სხივებს აფენს და
+თავზედ ადგება მგოსანსა!
+
+დადგა ის წამი დიადი,
+როს ბუნებაც კი იღვიძებს,
+და მთაწმინდისა კალთებზე
+სხივი სხივზედა იბრწყინებს!
+
+ცა-ფირუზ, ხმელეთ-ზურმუხტო,
+ჩემო სამშობლო მხარეო,
+სნეული დავბრუნებულვარ,
+მკურნალად შემეყარეო!`,
+                analysis: "აკაკი წერეთელმა ეს შედევრი მიუძღვნა დიმიტრი ყიფიანის ხსოვნას. ლექსში ერწყმის ეროვნული გმირისადმი მოწიწება და სამშობლოს უსაზღვრო სიყვარული. ფრაზა „ცა-ფირუზ, ხმელეთ-ზურმუხტო“ ქართული პატრიოტული პოეზიის სავიზიტო ბარათად იქცა."
+            },
+            {
+                id: "bednieri_eri",
+                title: "ბედნიერი ერი",
+                author: "ილია ჭავჭავაძე",
+                year: "1871",
+                text: `ჩვენისთანა ბედნიერი
+განა არის სადმე ერი?
+მძიმე ყალნით,
+ლამაზ ფალნით
+მორთული და მშვენიერი;
+უწყინარი,
+უჩივარი,
+ქედდრეკილი, მადლიერი;
+უშფოთველი,
+ქვემძრომელი,
+რიგიანი, წესიერი;
+ყოვლად მთმენი,
+ვით ჯორ-ცხენი,
+ნახედნი და ღონიერი.`,
+                analysis: "მწვავე სარკაზმითა და ირონიით დაწერილი ლექსი, რომელშიც ილია ჭავჭავაძე ამხელს XIX საუკუნის ქართულ საზოგადოებაში გამეფებულ უმოქმედობას, მონურ მორჩილებასა და ფუჭ ტრაბახს."
+            }
+        ];
+
+        // -------------------------------------------------------------
+        // 5. მონაცემთა ბაზა: ინტერაქტიული ქვიზები
+        // -------------------------------------------------------------
+        const QUIZZES_DATA = [
+            {
+                id: "q_romanticism",
+                title: "რომანტიზმი",
+                questions: [
+                    {
+                        q: "რომელი ისტორიული მოვლენის მარცხმა მოახდინა გადამწყვეტი გავლენა ქართული რომანტიზმის ჩამოყალიბებაზე?",
+                        options: ["1832 წლის შეთქმულების", "დიდგორის ბრძოლის", "1921 წლის ოკუპაციის", "კრწანისის ბრძოლის"],
+                        correct: 0,
+                        explanation: "1832 წლის შეთქმულების მარცხმა და ეროვნული სახელმწიფოებრიობის აღდგენის იმედის გაცრუებამ განსაზღვრა ქართული რომანტიზმის პატრიოტულ-სევდიანი ხასიათი."
+                    },
+                    {
+                        q: "რას განასახიერებს „მერანი“ ნიკოლოზ ბარათაშვილის ამავე სახელწოდების ლექსში?",
+                        options: ["მხოლოდ საბრძოლო ცხენს", "თავისუფალ ნებასა და შემოქმედებით აღმაფრენას", "მტრის შემოსევას", "წარსულის დიდებას"],
+                        correct: 1,
+                        explanation: "„მერანი“ არის პოეტის თავისუფალი სულის, შემოქმედებითი ფანტაზიისა და ბედისწერასთან ბრძოლის სიმბოლო."
+                    },
+                    {
+                        q: "ვინ ითვლება ქართული რომანტიზმის მამამთავრად?",
+                        options: ["ილია ჭავჭავაძე", "ალექსანდრე ჭავჭავაძე", "აკაკი წერეთელი", "ვაჟა-ფშაველა"],
+                        correct: 1,
+                        explanation: "ალექსანდრე ჭავჭავაძე ქართული რომანტიზმის პირველი წარმომადგენელი და ფუძემდებელია."
+                    }
+                ]
+            },
+            {
+                id: "q_realism",
+                title: "რეალიზმი და თერგდალეულები",
+                questions: [
+                    {
+                        q: "რა იყო „თერგდალეულთა“ მთავარი ესთეტიკური და საზოგადოებრივი პრინციპი?",
+                        options: ["წარსულის გაიდეალება და ოცნება", "სინამდვილის შეულამაზებელი ასახვა და სოციალური პრობლემების მხილება", "მხოლოდ სატრფიალო ლირიკის წერა", "უცხო ენებზე წერა"],
+                        correct: 1,
+                        explanation: "კრიტიკული რეალიზმის მთავარი მიზანი იყო ცხოვრების სიმართლის ჩვენება („მოყვარეს პირში უძრახე“) და ეროვნული გამოღვიძება."
+                    },
+                    {
+                        q: "რომელი ნაწარმოებიდანაა ცნობილი ფრაზა: „მოძრაობა და მარტო მოძრაობა არის, ჩემო თერგო, ქვეყნის ღონისა და სიცოცხლის მიმცემი!“?",
+                        options: ["„ოთარაანთ ქვრივი“", "„მგზავრის წერილები“", "„კაცია-ადამიანი?!“", "„განდეგილი“"],
+                        correct: 1,
+                        explanation: "ეს სიტყვები ეკუთვნის ილია ჭავჭავაძეს და მოცემულია პუბლიცისტურ-მხატვრულ ნაწარმოებში „მგზავრის წერილები“."
+                    },
+                    {
+                        q: "რომელ ნაწარმოებში უპირისპირდება ვაჟა-ფშაველა თემის მკაცრ ადათ-წესებსა და პიროვნების ზნეობრივ სინდისს?",
+                        options: ["„ბაში-აჩუკი“", "„ალუდა ქეთელაური“", "„გამზრდელი“", "„ბედი ქართლისა“"],
+                        correct: 1,
+                        explanation: "„ალუდა ქეთელაურში“ მთავარი გმირი სინდისის კარნახით არღვევს თემის დრომოჭმულ ადათს (მარჯვენის მოჭრას) და მტრის ვაჟკაცობას აღიარებს."
+                    }
+                ]
+            }
+        ];
+
+        // -------------------------------------------------------------
+        // 6. მონაცემთა ბაზა: ანალიტიკური სავარჯიშოები (Worksheets)
+        // -------------------------------------------------------------
+        const WORKSHEETS_DATA = [
+            {
+                id: "ws_quotes",
+                title: "ციტატების ამოცნობა",
+                instructions: "წაიკითხეთ მოცემული ფრაგმენტები და შეამოწმეთ, რომელ ავტორსა და ნაწარმოებს ეკუთვნის თითოეული მათგანი.",
+                items: [
+                    {
+                        prompt: "„ცუდად ხომ მაინც არ ჩაივლის ეს განწირულის სულის კვეთება, / და გზა უვალი, შენგან თელილი, მერანო ჩემო, მაინც დარჩება“",
+                        answer: "ნიკოლოზ ბარათაშვილი — „მერანი“ (1842 წ.)"
+                    },
+                    {
+                        prompt: "„ჩვენისთანა ბედნიერი / განა არის სადმე ერი? / მძიმე ყალნით, ლამაზ ფალნით / მორთული და მშვენიერი“",
+                        answer: "ილია ჭავჭავაძე — „ბედნიერი ერი“ (1871 წ.)"
+                    },
+                    {
+                        prompt: "„ცა-ფირუზ, ხმელეთ-ზურმუხტო, / ჩემო სამშობლო მხარეო, / სნეული დავბრუნებულვარ, / მკურნალად შემეყარეო!“",
+                        answer: "აკაკი წერეთელი — „განთიადი“ (1892 წ.)"
+                    },
+                    {
+                        prompt: "„დღეს სტუმარია ეგ ჩემი, თუნდ ზღვა ემართოს სისხლისა!“",
+                        answer: "ვაჟა-ფშაველა — „სტუმარ-მასპინძელი“ (ჯოყოლას სიტყვები)"
+                    }
+                ]
+            },
+            {
+                id: "ws_tropes",
+                title: "მხატვრული ხერხები",
+                instructions: "დააკვირდით პოეტურ ტროპებს და ამოიცანით, რომელი მხატვრული ხერხია გამოყენებული.",
+                items: [
+                    {
+                        prompt: "„მთაწმინდა ჩაფიქრებულა, შეჰყურებს ცისკრის ვარსკვლავსა“ (აკაკი წერეთელი)",
+                        answer: "გაპიროვნება (პერსონიფიკაცია) — უსულო საგანს (მთას) მიეწერება ადამიანური თვისება (ჩაფიქრება)."
+                    },
+                    {
+                        prompt: "„ცა-ფირუზ, ხმელეთ-ზურმუხტო“ (აკაკი წერეთელი)",
+                        answer: "მეტაფორული ეპითეტი — ცის სილურჯე შედარებულია ფირუზს, ხოლო მიწის სიმწვანე — ზურმუხტს."
+                    },
+                    {
+                        prompt: "„ყოვლად მთმენი, ვით ჯორ-ცხენი“ (ილია ჭავჭავაძე)",
+                        answer: "შედარება — გამოყენებულია შედარების მაწარმოებელი კავშირი „ვით“."
+                    }
+                ]
+            }
+        ];
+
+        // -------------------------------------------------------------
+        // 7. ნავიგაციის მართვა (Tabs)
+        // -------------------------------------------------------------
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+                btn.classList.add('text-stone-600', 'hover:text-slate-900', 'hover:bg-white');
+            });
+
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-stone-600', 'hover:text-slate-900', 'hover:bg-white');
+                activeBtn.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+            }
+        }
+
+        // -------------------------------------------------------------
+        // 8. მიმდინარეობების რენდერი
+        // -------------------------------------------------------------
+        let currentMovement = 'romanticism';
+
+        function selectMovement(type) {
+            currentMovement = type;
+            document.querySelectorAll('.mov-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+                btn.classList.add('text-stone-600');
+            });
+            const active = document.getElementById(`btn-${type}`);
+            if (active) {
+                active.classList.remove('text-stone-600');
+                active.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+            }
+            renderMovementView();
+        }
+
+        function renderMovementView() {
+            const container = document.getElementById('movement-display');
+            if (!container) return;
+
+            if (currentMovement === 'comparison') {
+                container.innerHTML = `
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-stone-100 text-slate-900 border-b border-stone-200">
+                                    <th class="p-4 font-serif font-bold">კრიტერიუმი</th>
+                                    <th class="p-4 font-serif font-bold text-amber-900">რომანტიზმი (30-40-იანი წწ.)</th>
+                                    <th class="p-4 font-serif font-bold text-slate-900">კრიტიკული რეალიზმი (II ნახევარი)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 text-stone-700">
+                                <tr>
+                                    <td class="p-4 font-semibold text-slate-900">მთავარი ორიენტირი</td>
+                                    <td class="p-4">წარსულის დიდება, იდეალური სამყარო, სულიერი განცდები</td>
+                                    <td class="p-4">აწმყო, სოციალური პრობლემები, ეროვნული თვითშეგნება</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-semibold text-slate-900">გმირის ტიპი</td>
+                                    <td class="p-4">მარტოსული, განსაკუთრებული, სამყაროსთან შეურიგებელი ინდივიდი</td>
+                                    <td class="p-4">ტიპური პერსონაჟი, რომელიც ასახავს საზოგადოების კონკრეტულ ფენას</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-semibold text-slate-900">მხატვრული სტილი</td>
+                                    <td class="p-4">ამაღლებული, ემოციური, მუსიკალური, სიმბოლური</td>
+                                    <td class="p-4">ობიექტური, ანალიტიკური, სატირული, ხალხურ ენასთან დაახლოებული</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-semibold text-slate-900">წარმომადგენლები</td>
+                                    <td class="p-4">ა. ჭავჭავაძე, გრ. ორბელიანი, ნ. ბარათაშვილი</td>
+                                    <td class="p-4">ი. ჭავჭავაძე, ა. წერეთელი, ვაჟა-ფშაველა</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+                return;
+            }
+
+            const data = MOVEMENTS_DATA[currentMovement];
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="bg-stone-50 rounded-2xl p-5 sm:p-6 border border-stone-200/80">
+                        <h3 class="font-serif text-xl font-bold text-slate-900">${data.title}</h3>
+                        <p class="text-xs font-medium text-red-800 mt-1">${data.subtitle}</p>
+                        <p class="text-sm text-stone-700 leading-relaxed mt-3">${data.summary}</p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-serif font-bold text-base text-slate-900 mb-3">ძირითადი მხატვრულ-იდეური ნიშნები:</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${data.features.map(f => `
+                                <div class="p-4 rounded-xl border border-stone-200 bg-white hover:border-slate-300 transition-colors">
+                                    <h5 class="font-semibold text-sm text-slate-900 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-red-800"></span>
+                                        ${f.title}
+                                    </h5>
+                                    <p class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed">${f.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-stone-100 flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-semibold text-stone-500 mr-1">წარმომადგენლები:</span>
+                        ${data.representatives.map(rep => `
+                            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-medium">${rep}</span>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // -------------------------------------------------------------
+        // 9. ავტორების რენდერი
+        // -------------------------------------------------------------
+        function renderAuthorsGrid() {
+            const grid = document.getElementById('authors-grid');
+            if (!grid) return;
+
+            grid.innerHTML = AUTHORS_DATA.map(author => `
+                <div onclick="showAuthorDetail('${author.id}')" class="cursor-pointer bg-white rounded-2xl border border-stone-200 p-6 hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md border ${author.badgeColor}">${author.era}</span>
+                            <span class="text-xs text-stone-400 font-medium">${author.years}</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-slate-900 group-hover:text-red-900 transition-colors">${author.name}</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">${author.shortDesc}</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-semibold text-slate-800">
+                        <span>ბიოგრაფია და ნაწარმოებები</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showAuthorDetail(authorId) {
+            const author = AUTHORS_DATA.find(a => a.id === authorId);
+            const panel = document.getElementById('author-detail-panel');
+            if (!author || !panel) return;
+
+            panel.classList.remove('hidden');
+            panel.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+                    <div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-md border ${author.badgeColor}">${author.era} • ${author.years}</span>
+                        <h3 class="font-serif text-2xl font-bold text-slate-900 mt-2">${author.name}</h3>
+                    </div>
+                    <button onclick="document.getElementById('author-detail-panel').classList.add('hidden')" class="self-start px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-medium text-stone-700 transition-colors">
+                        <i class="fa-solid fa-xmark mr-1"></i> დახურვა
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                    <div class="md:col-span-2 space-y-4">
+                        <div>
+                            <h4 class="font-serif font-bold text-sm text-slate-900 mb-1">ბიოგრაფიული ცნობები</h4>
+                            <p class="text-sm text-stone-700 leading-relaxed">${author.bio}</p>
+                        </div>
+                        <div class="bg-stone-50 p-4 rounded-xl border border-stone-200/80">
+                            <h4 class="font-serif font-bold text-sm text-slate-900 mb-1">შემოქმედებითი კრედო</h4>
+                            <p class="text-sm text-stone-700 italic leading-relaxed">${author.credo}</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900 text-white rounded-2xl p-5">
+                        <h4 class="font-serif font-bold text-sm text-stone-200 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-book text-red-400"></i>
+                            <span>მთავარი ნაწარმოებები</span>
+                        </h4>
+                        <ul class="space-y-2 text-xs sm:text-sm text-stone-100">
+                            ${author.works.map(w => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>${w}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // -------------------------------------------------------------
+        // 10. სახლ-მუზეუმების რენდერი
+        // -------------------------------------------------------------
+        function renderMuseumsGrid() {
+            const grid = document.getElementById('museums-grid');
+            if (!grid) return;
+
+            grid.innerHTML = MUSEUMS_DATA.map(m => `
+                <div class="bg-stone-50 rounded-2xl border border-stone-200/90 p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 text-xs text-stone-500 mb-2">
+                            <span><i class="fa-solid fa-location-dot text-red-800 mr-1"></i>${m.location}</span>
+                            <span class="bg-white px-2.5 py-0.5 rounded-md border border-stone-200 font-medium">დაარსდა: ${m.founded}</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-slate-900">${m.name}</h3>
+                        <p class="text-xs sm:text-sm text-stone-700 mt-2.5 leading-relaxed">${m.description}</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-stone-200/80">
+                        <p class="text-xs font-semibold text-slate-800 mb-2">მუზეუმში დაცულია:</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${m.highlights.map(h => `<span class="text-[11px] bg-white border border-stone-200 text-stone-700 px-2.5 py-1 rounded-lg">${h}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // -------------------------------------------------------------
+        // 11. ლექსების კატალოგის რენდერი
+        // -------------------------------------------------------------
+        let selectedPoemId = POEMS_DATA[0].id;
+
+        function populatePoemFilter() {
+            const select = document.getElementById('poem-author-filter');
+            if (!select) return;
+            const authors = [...new Set(POEMS_DATA.map(p => p.author))];
+            authors.forEach(a => {
+                const opt = document.createElement('option');
+                opt.value = a;
+                opt.textContent = a;
+                select.appendChild(opt);
+            });
+        }
+
+        function renderPoemsCatalog() {
+            const filterVal = document.getElementById('poem-author-filter')?.value || 'all';
+            const listEl = document.getElementById('poems-list');
+            if (!listEl) return;
+
+            const filtered = filterVal === 'all' ? POEMS_DATA : POEMS_DATA.filter(p => p.author === filterVal);
+            if (filtered.length > 0 && !filtered.some(p => p.id === selectedPoemId)) {
+                selectedPoemId = filtered[0].id;
+            }
+
+            listEl.innerHTML = filtered.map(p => `
+                <button onclick="selectPoem('${p.id}')" class="w-full text-left p-4 rounded-xl border transition-all ${p.id === selectedPoemId ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-white text-slate-800 border-stone-200 hover:bg-stone-50'}">
+                    <div class="font-serif font-bold text-sm sm:text-base">${p.title}</div>
+                    <div class="text-xs mt-1 ${p.id === selectedPoemId ? 'text-stone-300' : 'text-stone-500'}">${p.author} • ${p.year} წ.</div>
+                </button>
+            `).join('');
+
+            renderPoemReader();
+        }
+
+        function selectPoem(id) {
+            selectedPoemId = id;
+            renderPoemsCatalog();
+        }
+
+        function renderPoemReader() {
+            const reader = document.getElementById('poem-reader');
+            const poem = POEMS_DATA.find(p => p.id === selectedPoemId);
+            if (!reader || !poem) return;
+
+            reader.innerHTML = `
+                <div class="border-b border-stone-200 pb-4 mb-5">
+                    <span class="text-xs font-semibold text-red-800">${poem.author} (${poem.year} წ.)</span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 mt-1">${poem.title}</h3>
+                </div>
+                <div class="poem-text font-serif text-sm sm:text-base text-slate-800 bg-white p-5 rounded-xl border border-stone-200/80 mb-5">${poem.text}</div>
+                <div class="bg-slate-900 text-white rounded-xl p-5">
+                    <h4 class="font-serif font-bold text-xs uppercase tracking-wider text-stone-300 mb-2">მხატვრულ-იდეური ანალიზი</h4>
+                    <p class="text-xs sm:text-sm text-stone-100 leading-relaxed">${poem.analysis}</p>
+                </div>
+            `;
+        }
+
+        // -------------------------------------------------------------
+        // 12. ქვიზების რენდერი და ლოგიკა
+        // -------------------------------------------------------------
+        let activeQuizId = QUIZZES_DATA[0].id;
+        let userQuizAnswers = {};
+
+        function renderQuizSelector() {
+            const sel = document.getElementById('quiz-selector');
+            if (!sel) return;
+            sel.innerHTML = QUIZZES_DATA.map(q => `
+                <button onclick="selectQuiz('${q.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${q.id === activeQuizId ? 'bg-slate-900 text-white border-slate-900' : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'}">
+                    ${q.title}
+                </button>
+            `).join('');
+            renderActiveQuiz();
+        }
+
+        function selectQuiz(id) {
+            activeQuizId = id;
+            userQuizAnswers = {};
+            renderQuizSelector();
+        }
+
+        function renderActiveQuiz() {
+            const container = document.getElementById('quiz-container');
+            const quiz = QUIZZES_DATA.find(q => q.id === activeQuizId);
+            if (!container || !quiz) return;
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    ${quiz.questions.map((item, qIdx) => {
+                        const chosen = userQuizAnswers[qIdx];
+                        const isAnswered = chosen !== undefined;
+                        return `
+                            <div class="bg-stone-50 rounded-2xl border border-stone-200 p-5 sm:p-6">
+                                <p class="font-serif font-bold text-sm sm:text-base text-slate-900 mb-4">${qIdx + 1}. ${item.q}</p>
+                                <div class="space-y-2">
+                                    ${item.options.map((opt, oIdx) => {
+                                        let btnStyle = 'bg-white border-stone-200 text-slate-800 hover:bg-stone-100';
+                                        if (isAnswered) {
+                                            if (oIdx === item.correct) {
+                                                btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+                                            } else if (oIdx === chosen) {
+                                                btnStyle = 'bg-red-50 border-red-400 text-red-900';
+                                            } else {
+                                                btnStyle = 'bg-white border-stone-200 text-stone-400';
+                                            }
+                                        }
+                                        return `
+                                            <button onclick="answerQuiz(${qIdx}, ${oIdx})" ${isAnswered ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm transition-all flex items-center justify-between ${btnStyle}">
+                                                <span>${opt}</span>
+                                                ${isAnswered && oIdx === item.correct ? '<i class="fa-solid fa-circle-check text-emerald-600"></i>' : ''}
+                                                ${isAnswered && oIdx === chosen && oIdx !== item.correct ? '<i class="fa-solid fa-circle-xmark text-red-600"></i>' : ''}
+                                            </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+                                ${isAnswered ? `
+                                    <div class="mt-4 p-3.5 rounded-xl bg-white border border-stone-200 text-xs text-stone-700 leading-relaxed">
+                                        <span class="font-bold text-slate-900">განმარტება:</span> ${item.explanation}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function answerQuiz(qIdx, oIdx) {
+            userQuizAnswers[qIdx] = oIdx;
+            renderActiveQuiz();
+        }
+
+        // -------------------------------------------------------------
+        // 13. სამუშაო ფურცლების (Worksheets) რენდერი
+        // -------------------------------------------------------------
+        let activeWorksheetId = WORKSHEETS_DATA[0].id;
+
+        function renderWorksheetsSelector() {
+            const sel = document.getElementById('worksheet-selector');
+            if (!sel) return;
+            sel.innerHTML = WORKSHEETS_DATA.map(w => `
+                <button onclick="selectWorksheet('${w.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${w.id === activeWorksheetId ? 'bg-slate-900 text-white border-slate-900' : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'}">
+                    ${w.title}
+                </button>
+            `).join('');
+            renderActiveWorksheet();
+        }
+
+        function selectWorksheet(id) {
+            activeWorksheetId = id;
+            renderWorksheetsSelector();
+        }
+
+        function renderActiveWorksheet() {
+            const container = document.getElementById('worksheet-container');
+            const ws = WORKSHEETS_DATA.find(w => w.id === activeWorksheetId);
+            if (!container || !ws) return;
+
+            container.innerHTML = `
+                <p class="text-sm text-stone-600 bg-stone-50 p-4 rounded-xl border border-stone-200/80">${ws.instructions}</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    ${ws.items.map((item, idx) => `
+                        <div class="bg-white rounded-2xl border border-stone-200 p-5 flex flex-col justify-between">
+                            <p class="font-serif text-sm text-slate-900 leading-relaxed mb-4">${idx + 1}. ${item.prompt}</p>
+                            <div>
+                                <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="text-xs font-semibold text-red-800 hover:text-red-950 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-eye"></i>
+                                    <span>პასუხის ჩვენება / დამალვა</span>
+                                </button>
+                                <div class="hidden mt-3 p-3 rounded-xl bg-slate-900 text-stone-100 text-xs leading-relaxed">
+                                    ${item.answer}
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // -------------------------------------------------------------
+        // 14. მასწავლებლის მოდალის მართვა
+        // -------------------------------------------------------------
+        function openTeacherModal() {
+            document.getElementById('teacher-modal').classList.remove('hidden');
+        }
+
+        function closeTeacherModal() {
+            document.getElementById('teacher-modal').classList.add('hidden');
+        }
+
+        // -------------------------------------------------------------
+        // 15. საწყისი ინიციალიზაცია
+        // -------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMovementView();
+            renderAuthorsGrid();
+            renderMuseumsGrid();
+            populatePoemFilter();
+            renderPoemsCatalog();
+            renderQuizSelector();
+            renderWorksheetsSelector();
+        });
+    </script>
+</body>
+</html>
