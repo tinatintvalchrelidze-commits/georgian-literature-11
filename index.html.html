@@ -430,8 +430,11 @@
                 <!-- ვიდეო/აუდიო მისალმების ეკრანი (7 სვეტი) -->
                 <div class="md:col-span-7 flex flex-col gap-3">
                     <div class="relative rounded-2xl overflow-hidden bg-slate-900 border border-stone-200 aspect-video shadow-inner group">
-                        <!-- რეალური ვიდეო-პლეერი Synthesia-ს ვიდეოსთვის (ავტომატურად ეძებს greeting.mp4-ს) -->
-                        <video id="teacher-video-player" src="greeting.mp4" controls playsinline onerror="handleDefaultVideoError()" class="w-full h-full object-cover bg-black"></video>
+                        <!-- რეალური ვიდეო-პლეერი Synthesia-ს ვიდეოსთვის (ეძებს როგორც greeting.mp4.mp4-ს, ისე greeting.mp4-ს) -->
+                        <video id="teacher-video-player" controls playsinline onerror="handleDefaultVideoError()" class="w-full h-full object-cover bg-black">
+                            <source src="greeting.mp4.mp4" type="video/mp4">
+                            <source src="greeting.mp4" type="video/mp4">
+                        </video>
 
                         <!-- გენერირებული აკადემიური პორტრეტი დაფის ფონზე -->
                         <img id="teacher-portrait-img" src="" alt="თინათინ თვალჭრელიძე" class="hidden w-full h-full object-cover transition-transform duration-700" />
